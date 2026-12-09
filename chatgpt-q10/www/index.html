@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ChatGPT Q10</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>ChatGPT</strong><button id="settingsBtn">⚙</button></header>
+<section id="settings" class="panel">
+  <label for="apiKey">OpenAI API key</label>
+  <input id="apiKey" type="password" placeholder="Tempel API key di sini">
+  <label for="model">Model</label>
+  <input id="model" value="gpt-4.1-mini">
+  <div class="actions"><button id="saveKey">Simpan</button><button id="testKey">Tes koneksi</button></div>
+  <small id="status">API key disimpan lokal pada perangkat.</small>
+</section>
+<main id="messages"><div class="welcome">Halo! Masukkan API key OpenAI, lalu mulai percakapan.</div></main>
+<footer>
+  <textarea id="prompt" rows="2" placeholder="Tulis pesan..."></textarea>
+  <button id="send">Kirim</button>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
