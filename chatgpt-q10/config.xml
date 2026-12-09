@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:rim="http://www.blackberry.com/ns/widgets"
+        id="com.chatgpt.q10"
+        version="0.4.0"
+        viewmodes="fullscreen">
+  <name>ChatGPT Q10</name>
+  <description>ChatGPT client for BlackBerry Q10 using the OpenAI API.</description>
+  <author>ChatGPT Q10 Project</author>
+  <content src="index.html"/>
+  <icon src="icon.svg"/>
+  <rim:permissions>
+    <rim:permit>access_internet</rim:permit>
+  </rim:permissions>
+  <access uri="https://api.openai.com" subdomains="true"/>
+  <content-security-policy>
+    default-src 'self' data: blob:;
+    style-src 'self' 'unsafe-inline';
+    script-src 'self' 'unsafe-inline';
+    connect-src https://api.openai.com;
+    img-src 'self' data:;
+  </content-security-policy>
+</widget>
