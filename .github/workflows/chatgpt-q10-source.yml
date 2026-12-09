@@ -1,0 +1,28 @@
+name: ChatGPT Q10 source check
+on:
+  push:
+    paths:
+      - 'chatgpt-q10/**'
+      - '.github/workflows/chatgpt-q10-source.yml'
+  workflow_dispatch:
+jobs:
+  validate-and-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project files
+        run: |
+          test -f chatgpt-q10/config.xml
+          test -f chatgpt-q10/www/index.html
+          test -f chatgpt-q10/www/app.js
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse('chatgpt-q10/config.xml')
+          print('config.xml: valid XML')
+          PY
+      - name: Create source archive
+        run: cd chatgpt-q10 && zip -r ../ChatGPT_Q10_WebWorks_Source.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChatGPT-Q10-WebWorks-Source
+          path: ChatGPT_Q10_WebWorks_Source.zip
